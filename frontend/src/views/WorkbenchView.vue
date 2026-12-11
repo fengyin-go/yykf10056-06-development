@@ -60,6 +60,15 @@
             >
               {{ action }}
             </button>
+            <button
+              v-if="supportsSampling"
+              class="link"
+              type="button"
+              :data-testid="`sampling-${row.id}`"
+              @click="samplingRow = row"
+            >
+              抽样/受理
+            </button>
           </td>
         </tr>
         <tr v-if="!rows.length">
@@ -69,6 +78,12 @@
         </tr>
       </tbody>
     </table></div>
+
+    <SamplingPanel
+      v-if="supportsSampling"
+      :module-key="meta.key"
+      :row="samplingRow ?? rows[0] ?? null"
+    />
 
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
@@ -118,6 +133,7 @@ import {
   CROSS_MODULE_MAP,
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
+import SamplingPanel from '@/views/SamplingPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
@@ -129,6 +145,8 @@ const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
+const samplingRow = ref<EntryRow | null>(null)
+const supportsSampling = computed(() => ['pesticide', 'quality'].includes(props.moduleKey))
 const stats = computed(() => [
   { label: meta.metrics[0], value: total.value },
   { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },

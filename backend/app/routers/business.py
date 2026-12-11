@@ -129,3 +129,27 @@ def handover_freeze():
     if not svc:
         raise HTTPException(500, "handover 服务未就绪")
     return svc.freeze_incomplete()
+
+
+@router.get("/pesticide-sampling/{pesticide_id}")
+def pesticide_to_sampling(pesticide_id: int):
+    """植保记录 → 抽样交割文件：导出/导入现场移交实物的抽样依据"""
+    svc = SERVICES.get("pesticide")
+    if not svc:
+        raise HTTPException(500, "pesticide 服务未就绪")
+    result = svc.suggest_residue_check(pesticide_id)
+    if not result.get("ok"):
+        raise HTTPException(404, result.get("error", "生成失败"))
+    return result
+
+
+@router.get("/quality-sampling/{sample_bag}")
+def quality_to_sampling(sample_bag: str):
+    """品质检测 → 按样袋编号查实收、原施药田块与有效待办"""
+    svc = SERVICES.get("quality")
+    if not svc:
+        raise HTTPException(500, "quality 服务未就绪")
+    result = svc.sample_context(sample_bag)
+    if not result.get("ok"):
+        raise HTTPException(404, result.get("error", "查询失败"))
+    return result

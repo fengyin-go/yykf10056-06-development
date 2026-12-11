@@ -251,3 +251,29 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* 抽样交割与实验室待办 */
+.sampling-panel { margin: 16px 0; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.sampling-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.sampling-head h3 { margin: 0; font-size: 15px; }
+.sampling-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 12px; }
+.sampling-block { border: 1px solid #eef1f5; border-radius: 8px; padding: 10px 12px; background: #fafbfc; }
+.sampling-block h4 { margin: 0 0 8px; font-size: 13px; }
+.bag-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.bag-list li { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.tag { display: inline-block; border-radius: 4px; background: #e8f0fe; color: #1f6feb; font-size: 11px; padding: 1px 6px; }
+.tag.muted { background: #eef1f5; color: var(--muted); }
+.tag.warn { background: #fef3c7; color: #92400e; margin-right: 4px; }
+.sampling-field { display: block; margin-bottom: 8px; }
+.sampling-field span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.sampling-field input { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 13px; }
+.sampling-note { color: var(--muted); font-size: 12px; }
+.sampling-detail { margin-top: 16px; border-top: 1px solid #eef1f5; padding-top: 12px; }
+.sampling-detail h4 { margin: 0 0 8px; font-size: 14px; }
+.sampling-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 0 0 10px; }
+.sampling-summary dt { font-size: 12px; color: var(--muted); }
+.sampling-summary dd { margin: 2px 0 0; font-size: 13px; }
+.sampling-blocked { margin: 10px 0; font-size: 12px; }
+.sampling-events { margin: 0; padding-left: 18px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+.sampling-events em { font-style: normal; margin-left: 6px; }
+.btn.small { padding: 4px 10px; font-size: 12px; }
